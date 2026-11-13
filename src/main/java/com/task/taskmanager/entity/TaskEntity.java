@@ -42,4 +42,6 @@ public class TaskEntity {
     @Column(name="created_at")
     LocalDateTime createAt= LocalDateTime.now();
 
+  /*  public Object getTaskWeight() {
+    }*/
 }
