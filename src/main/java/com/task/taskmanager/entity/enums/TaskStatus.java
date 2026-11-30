@@ -1,4 +1,4 @@
-package com.task.taskmanager.entity;
+package com.task.taskmanager.entity.enums;
 
 public enum TaskStatus {
     TODO,

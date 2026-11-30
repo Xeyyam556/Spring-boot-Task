@@ -26,6 +26,9 @@ out/
 !**/src/main/**/out/
 !**/src/test/**/out/
 
+### Enviroment ###
+.env
+
 ### NetBeans ###
 /nbproject/private/
 /nbbuild/
