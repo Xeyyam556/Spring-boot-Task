@@ -19,27 +19,41 @@
     import org.springframework.data.domain.PageRequest;
     import org.springframework.data.domain.Pageable;
     import org.springframework.data.domain.Sort;
+    import org.springframework.security.crypto.password.PasswordEncoder;
     import org.springframework.stereotype.Service;
 
     import java.util.List;
     import java.util.stream.Collectors;
 
-    @RequiredArgsConstructor
     @Service
     public class UserService {
         private final UserRepository repository;
         private final UserMapper mapper;
+        private final PasswordEncoder passwordEncoder;
 
 
 
-        public void saveUser(AddUserRequestDto dto) {
-            if (repository.existsByUsername(dto.getUsername())) {
+        public UserService(UserRepository userRepository, UserMapper userConverter, PasswordEncoder passwordEncoder) {
+            this.repository = userRepository;
+            this.mapper = userConverter;
+            this.passwordEncoder = passwordEncoder;
+        }
+        public void saveUser(AddUserRequestDto requestDto) {
+            String username = requestDto.getUsername().trim().toLowerCase();
+            String email = requestDto.getEmail().trim().toLowerCase();
+
+            if(repository.existsByUsername(username)) {
                 throw new UserAlreadyExistsExcaption("Username already exists");
             }
-            if (repository.existsByEmail(dto.getEmail())) {
+
+            if(repository.existsByEmail(email)) {
                 throw new UserAlreadyExistsExcaption("Email already exists");
             }
-            UserEntity saved = repository.save(mapper.toEntityFromAddUsersRequestDto(dto));
+
+            UserEntity entity = mapper.toEntityFromAddUsersRequestDto(requestDto);
+            entity.setPassword(passwordEncoder.encode(requestDto.getPassword()));
+
+            repository.save(entity);
         }
 
         private UserEntity getEntityById(Integer id) {

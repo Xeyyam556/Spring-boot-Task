@@ -1,7 +1,7 @@
 package com.task.taskmanager.dto.request;
 
 import com.task.taskmanager.entity.enums.TaskPrority;
-import com.task.taskmanager.entity.enums.TaskStatus;
+
 import jakarta.validation.constraints.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
